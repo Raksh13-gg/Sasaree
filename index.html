@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
@@ -37,11 +37,11 @@
 
         <!-- Right Action Icons -->
         <div class="nav-actions">
-          <a href="https://www.instagram.com/sakhimangalore/" target="_blank" rel="noopener noreferrer" class="header-social header-instagram" title="Instagram: @sakhimangalore" aria-label="Instagram: @sakhimangalore">
+          <a href="https://instagram.com/sakhimangalore" target="_blank" class="header-social header-instagram" title="Instagram: @sakhimangalore" aria-label="Instagram: @sakhimangalore">
             <i class="fa-brands fa-instagram"></i>
           </a>
 
-          <a href="https://www.google.com/maps/search/?api=1&query=Sakhi+Sarees+KS+Rao+Road+Hampankatta+Mangalore+Karnataka+575001" target="_blank" rel="noopener noreferrer" class="header-social header-location" title="Store Location: KS Rao Road, Mangalore" aria-label="Store location">
+          <a href="https://maps.google.com/?q=Sakhi+Sarees+KS+Rao+Road+Hampankatta+Mangalore" target="_blank" class="header-social header-location" title="Store Location: KS Rao Road, Mangalore" aria-label="Store location">
             <i class="fa-solid fa-location-dot"></i>
           </a>
 
@@ -221,6 +221,10 @@
             <div class="product-info">
               <span class="product-category-label">Kanchivaram Silk</span>
               <h3 class="product-title" onclick="navigateTo('product-details', 'saree-001')">Royal Maroon Kanchivaram Pure Silk Saree</h3>
+              <div class="product-price-row">
+                <span class="current-price">₹34,500</span>
+                <span class="original-price">₹42,000</span>
+              </div>
               <button class="btn btn-primary product-card-btn" onclick="openQuickView('saree-001')">
                 <i class="fa-regular fa-eye"></i> Quick View
               </button>
@@ -234,6 +238,10 @@
             <div class="product-info">
               <span class="product-category-label">Banarasi Silk</span>
               <h3 class="product-title" onclick="navigateTo('product-details', 'saree-002')">Imperial Emerald Banarasi Kadwa Brocade Silk</h3>
+              <div class="product-price-row">
+                <span class="current-price">₹28,900</span>
+                <span class="original-price">₹34,000</span>
+              </div>
               <button class="btn btn-primary product-card-btn" onclick="openQuickView('saree-002')">
                 <i class="fa-regular fa-eye"></i> Quick View
               </button>
@@ -247,6 +255,10 @@
             <div class="product-info">
               <span class="product-category-label">Organza Silk</span>
               <h3 class="product-title" onclick="navigateTo('product-details', 'saree-003')">Blushing Rose Hand-Painted Organza Silk Saree</h3>
+              <div class="product-price-row">
+                <span class="current-price">₹18,500</span>
+                <span class="original-price">₹22,000</span>
+              </div>
               <button class="btn btn-primary product-card-btn" onclick="openQuickView('saree-003')">
                 <i class="fa-regular fa-eye"></i> Quick View
               </button>
@@ -303,56 +315,49 @@
   <button class="scroll-top-btn" id="scroll-top-btn" title="Back to Top">
     <i class="fa-solid fa-chevron-up"></i>
   </button>
+
   <!-- Luxury Footer -->
   <footer class="main-footer">
     <div class="container">
       <div class="footer-grid">
-        <!-- Brand Column -->
         <div class="footer-col">
-          <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem;">
             <img src="images/sakhi-logo.png" alt="Sakhi Sarees" class="footer-logo-s-img">
             <div class="logo-text">
-              <h2 class="font-serif" style="color: var(--royal-gold); font-size: 1.75rem; letter-spacing: 1px;">SAKHI SAREES</h2>
-              <span style="color: rgba(245,239,230,0.5); letter-spacing: 3px; font-size: 0.7rem; text-transform: uppercase;">BOUTIQUE • MANGALORE</span>
+              <h2 class="font-serif" style="color: var(--royal-gold); font-size: 1.8rem;">SAKHI SAREES</h2>
+              <span style="color: var(--soft-beige); letter-spacing: 2px;">BOUTIQUE • MANGALORE</span>
             </div>
           </div>
-          <p style="font-size: 0.9rem; color: rgba(245,239,230,0.55); line-height: 1.85; margin-bottom: 0.5rem;">
-            Celebrating Indian heritage and timeless craftsmanship — pure Kanchivaram, Banarasi, and handcrafted sarees from the heart of Mangalore, Karnataka.
+          <p style="font-size: 0.9rem; color: #bbb; line-height: 1.7; margin-bottom: 1.5rem;">
+            Celebrating Indian heritage and timeless craftsmanship with pure Kanchivaram, Banarasi, and handcrafted sarees in Mangalore, Karnataka.
           </p>
-          <a href="https://wa.me/919876543210?text=Hello%20Sakhi%20Sarees,%20I%20am%20interested%20in%20your%20collection!" target="_blank" class="footer-whatsapp-btn">
-            <i class="fa-brands fa-whatsapp"></i> Chat with us on WhatsApp
-          </a>
-          <div class="footer-social-row">
-            <a href="https://www.instagram.com/sakhimangalore/" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Follow on Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://wa.me/919876543210?text=Hello%20Sakhi%20Sarees,%20I%20am%20interested%20in%20your%20saree%20collection!" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Chat on WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Sakhi+Sarees+KS+Rao+Road+Hampankatta+Mangalore+Karnataka+575001" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Find Store Location" aria-label="Location"><i class="fa-solid fa-location-dot"></i></a>
-          </div>
         </div>
 
-        <!-- Quick Links -->
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul class="footer-links">
             <li><a href="#collections">All Collections</a></li>
-            <li><a href="#about">Our Heritage</a></li>
+            <li><a href="#about">About Our Heritage</a></li>
             <li><a href="#visit-store">Visit Mangalore Store</a></li>
-          </ul>
-
-          <h4 style="margin-top: 2rem;">Collections</h4>
-          <ul class="footer-links">
-            <li><a href="#collections/Kanchivaram">Kanchivaram Silk</a></li>
-            <li><a href="#collections/Banarasi">Banarasi Brocade</a></li>
-            <li><a href="#collections/Organza">Pastel Organza</a></li>
-            <li><a href="#collections/Cotton">Handloom Cotton</a></li>
           </ul>
         </div>
 
-        <!-- Store Info -->
+        <div class="footer-col">
+          <h4>Collection Varieties</h4>
+          <ul class="footer-links">
+            <li><a href="#collections/Kanchivaram">Kanchivaram Silk Sarees</a></li>
+            <li><a href="#collections/Banarasi">Banarasi Brocades</a></li>
+            <li><a href="#collections/Organza">Organza & Sheer Silks</a></li>
+            <li><a href="#collections/Tissue">Tissue Silk Sarees</a></li>
+            <li><a href="#collections/Cotton">Handloom Cotton Sarees</a></li>
+          </ul>
+        </div>
+
         <div class="footer-col">
           <h4>Boutique Store</h4>
           <div class="footer-contact-item">
             <i class="fa-solid fa-location-dot"></i>
-            <span>KS Rao Road, Hampankatta,<br>Mangalore, Karnataka 575001</span>
+            <span>KS Rao Road, Hampankatta, Mangalore, Karnataka 575001</span>
           </div>
           <div class="footer-contact-item">
             <i class="fa-solid fa-phone"></i>
@@ -362,21 +367,11 @@
             <i class="fa-solid fa-envelope"></i>
             <span>contact@sakhisarees.com</span>
           </div>
-          <div class="footer-contact-item">
-            <i class="fa-solid fa-clock"></i>
-            <span>Mon – Sat: 10:00 AM – 8:00 PM<br>Sunday: 11:00 AM – 6:00 PM</span>
-          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Gold Divider -->
-    <div class="footer-divider"></div>
-
-    <div class="container">
       <div class="footer-bottom">
-        <p>© 2026 Sakhi Sarees Boutique, Mangalore. All Rights Reserved.</p>
-        <span class="footer-tagline">Woven with love. Draped in tradition.</span>
+        <p>© 2026 Sakhi Sarees Boutique, Mangalore. All Rights Reserved. Crafted with Indian Luxury Tradition.</p>
       </div>
     </div>
   </footer>

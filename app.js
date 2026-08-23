@@ -272,6 +272,10 @@ function renderProductCard(p) {
       <div class="product-info">
         <span class="product-category-label">${p.category} Silk</span>
         <h3 class="product-title" onclick="navigateTo('product-details', '${p.id}')">${p.name}</h3>
+        <div class="product-price-row">
+          <span class="current-price">₹${p.price.toLocaleString('en-IN')}</span>
+          ${p.originalPrice ? `<span class="original-price">₹${p.originalPrice.toLocaleString('en-IN')}</span>` : ''}
+        </div>
         <button class="btn btn-primary product-card-btn" onclick="openQuickView('${p.id}')">
           <i class="fa-regular fa-eye"></i> Quick View
         </button>
@@ -297,6 +301,10 @@ function openQuickView(productId) {
       <div>
         <span class="product-category-label">${p.category} Silk</span>
         <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">${p.name}</h2>
+        <div class="product-price-row" style="margin-bottom: 1rem;">
+          <span class="current-price" style="font-size: 1.6rem;">₹${p.price.toLocaleString('en-IN')}</span>
+          ${p.originalPrice ? `<span class="original-price">₹${p.originalPrice.toLocaleString('en-IN')}</span>` : ''}
+        </div>
         <p class="text-muted" style="margin-bottom: 1.5rem; font-size: 0.95rem;">${p.description}</p>
         
         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
@@ -477,14 +485,14 @@ function renderHomePage(container) {
     <section class="insta-section">
       <div class="container">
         <div class="section-header">
-          <span class="section-subtitle">@sakhimangalore</span>
+          <span class="section-subtitle">@SakhiSareesMangalore</span>
           <h2 class="section-title">Follow Us On Instagram</h2>
         </div>
         <div class="insta-grid">
-          <a href="https://www.instagram.com/sakhimangalore/" target="_blank" rel="noopener noreferrer" class="insta-card"><img src="images/hero_saree_real.png" alt="Sakhi Sarees Instagram"><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></a>
-          <a href="https://www.instagram.com/sakhimangalore/" target="_blank" rel="noopener noreferrer" class="insta-card"><img src="images/banarasi_saree_real.png" alt="Sakhi Sarees Instagram"><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></a>
-          <a href="https://www.instagram.com/sakhimangalore/" target="_blank" rel="noopener noreferrer" class="insta-card"><img src="images/organza_saree_real.png" alt="Sakhi Sarees Instagram"><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></a>
-          <a href="https://www.instagram.com/sakhimangalore/" target="_blank" rel="noopener noreferrer" class="insta-card"><img src="images/festive_saree_real.png" alt="Sakhi Sarees Instagram"><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></a>
+          <div class="insta-card"><img src="images/hero_saree_real.png" alt="Sakhi Insta"><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></div>
+          <div class="insta-card"><img src="images/banarasi_saree_real.png" alt="Sakhi Insta"><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></div>
+          <div class="insta-card"><img src="images/organza_saree_real.png" alt="Sakhi Insta"><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></div>
+          <div class="insta-card"><img src="images/festive_saree_real.png" alt="Sakhi Insta"><div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div></div>
         </div>
       </div>
     </section>
@@ -526,8 +534,8 @@ function renderCollectionsPage(container, categoryFilter = null) {
           <label style="font-size: 0.9rem; font-weight: 600;">Sort By:</label>
           <select id="sort-select" style="padding: 0.5rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--royal-gold); outline: none;">
             <option value="featured">Featured</option>
-            <option value="a-z">Name: A to Z</option>
-            <option value="z-a">Name: Z to A</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
           </select>
         </div>
       </div>
@@ -543,6 +551,15 @@ function renderCollectionsPage(container, categoryFilter = null) {
               <label class="filter-checkbox"><input type="radio" name="cat" value="Banarasi" ${state.filters.category === 'Banarasi' ? 'checked' : ''} onchange="updateFilter('category', 'Banarasi')"> Banarasi Silk</label>
               <label class="filter-checkbox"><input type="radio" name="cat" value="Organza" ${state.filters.category === 'Organza' ? 'checked' : ''} onchange="updateFilter('category', 'Organza')"> Organza Silk</label>
               <label class="filter-checkbox"><input type="radio" name="cat" value="Tissue" ${state.filters.category === 'Tissue' ? 'checked' : ''} onchange="updateFilter('category', 'Tissue')"> Tissue Silk</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4 class="filter-title">Max Price (₹)</h4>
+            <input type="range" min="10000" max="60000" step="5000" value="${state.filters.maxPrice}" style="width: 100%; accent-color: var(--royal-gold);" oninput="updateFilter('maxPrice', this.value)">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 5px;">
+              <span>₹10,000</span>
+              <span><strong>₹${state.filters.maxPrice.toLocaleString('en-IN')}</strong></span>
             </div>
           </div>
         </aside>
@@ -588,7 +605,11 @@ function renderProductDetailsPage(container, productId) {
           <h1 style="font-size: 2.4rem; margin-bottom: 0.75rem;">${p.name}</h1>
           <p class="text-gold" style="font-weight: 600; margin-bottom: 1rem;"><i class="fa-solid fa-star"></i> ${p.rating} (${p.reviewsCount} Patron Reviews)</p>
 
-          <div class="product-price-row" style="display: none;"></div>
+          <div class="product-price-row" style="margin-bottom: 1.5rem;">
+            <span class="current-price" style="font-size: 2rem;">₹${p.price.toLocaleString('en-IN')}</span>
+            ${p.originalPrice ? `<span class="original-price" style="font-size: 1.2rem;">₹${p.originalPrice.toLocaleString('en-IN')}</span>` : ''}
+            <span style="color: #25D366; font-size: 0.85rem; font-weight: 700; margin-left: 10px;">Inclusive of all taxes</span>
+          </div>
 
           <p class="text-muted" style="margin-bottom: 1.5rem; font-size: 1rem; line-height: 1.7;">${p.description}</p>
 
@@ -617,13 +638,13 @@ function renderProductDetailsPage(container, productId) {
 // 5. ABOUT US PAGE (Full Unobstructed Video & Text Only)
 function renderAboutPage(container) {
   container.innerHTML = `
-    <div class="about-hero-wrapper">
-      <!-- Full Video: no cropping, full visibility -->
-      <video class="about-bg-video" autoplay loop muted playsinline>
+    <div class="about-hero-wrapper" style="position: relative; overflow: hidden; background: #000; min-height: 90vh; display: flex; align-items: center; justify-content: center;">
+      <!-- High Visibility Muted Video Background -->
+      <video class="about-bg-video" autoplay loop muted playsinline style="position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate(-50%, -50%); opacity: 0.85; pointer-events: none; z-index: 1;">
         <source src="images/about_bg_video.mp4" type="video/mp4">
       </video>
-      <!-- Soft overlay for text contrast -->
-      <div class="about-overlay-gold"></div>
+      <!-- Soft subtle dark tint for text contrast without blocking video -->
+      <div class="about-overlay-gold" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%); z-index: 2;"></div>
 
       <div class="container" style="position: relative; z-index: 3; padding: 5rem 0; color: var(--ivory); max-width: 900px; text-align: center;">
         <div class="section-header" style="margin-bottom: 2rem;">
@@ -678,7 +699,7 @@ function renderVisitStorePage(container) {
             <i class="fa-solid fa-location-dot" style="font-size: 3.5rem; color: var(--deep-maroon); margin-bottom: 1rem;"></i>
             <h4 class="font-serif" style="font-size: 1.5rem; color: var(--deep-maroon);">Sakhi Sarees Mangalore Flagship</h4>
             <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1.5rem;">KS Rao Road, Hampankatta, Mangalore</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Sakhi+Sarees+KS+Rao+Road+Hampankatta+Mangalore+Karnataka+575001" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size: 0.85rem;"><i class="fa-solid fa-diamond-turn-right"></i> Open In Google Maps</a>
+            <a href="https://maps.google.com/?q=Sakhi+Sarees+KS+Rao+Road+Hampankatta+Mangalore" target="_blank" class="btn btn-primary" style="font-size: 0.85rem;"><i class="fa-solid fa-diamond-turn-right"></i> Open In Google Maps</a>
           </div>
         </div>
       </div>
